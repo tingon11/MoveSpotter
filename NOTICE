@@ -1,0 +1,104 @@
+MoveSpotter
+Copyright (C) 2026 Andrea Cumini <andrea@osintinfo.net>
+https://www.osintinfo.net
+
+This program is free software: you can redistribute it and/or modify it
+under the terms of the GNU General Public License as published by the Free
+Software Foundation, version 3 of the License, together with the additional
+terms below.
+
+This program is distributed in the hope that it will be useful, but WITHOUT
+ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
+FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.
+
+The full text of the GNU General Public License version 3 is in the file
+LICENSE. It is also available at <https://www.gnu.org/licenses/gpl-3.0.html>.
+
+
+ADDITIONAL TERMS (GNU GPL version 3, section 7)
+===============================================
+
+1. Attribution (section 7(b))
+
+   Every copy of this program, and every work based on it, must preserve:
+
+   (a) the copyright and license notices in the source files, and this
+       NOTICE file;
+
+   (b) the author attribution
+
+           Andrea Cumini - andrea@osintinfo.net - www.osintinfo.net
+
+       in the source files, in the documentation and in the user interface,
+       where it is displayed as the credits line in the status bar at the
+       bottom of the main window and is part of the Appropriate Legal
+       Notices of the program.
+
+   The attribution must remain legible. Modified versions may add their own
+   notices next to it, but may not remove, hide or alter it.
+
+2. Modified versions (section 7(c))
+
+   Modified versions must be marked in a reasonable way as different from
+   the original version, and must not misrepresent the origin of the
+   material.
+
+3. Name and logo (section 7(e))
+
+   The name "MoveSpotter", its logo and its "MS" icon (logo.png,
+   movespotter.ico and the same artwork inside the program's window and
+   executable) identify the original program and its author. The License
+   does not grant any right to use them as a trade name, trademark or
+   service mark: a modified version distributed to others must use a
+   different name and logo. Unmodified copies may keep them.
+
+
+DETECTION MODELS (GNU AGPL version 3)
+=====================================
+
+The files in the models folder (yolov8m_320.onnx, yolov8m_480.onnx,
+yolov8m_640.onnx) are NOT covered by the license above. They are ONNX
+exports of the YOLOv8m model by Ultralytics and are distributed under the
+GNU Affero General Public License version 3: see models/NOTICE.md and
+models/LICENSE. The program loads them at run time as separate data files;
+they are not compiled into the executable.
+
+The GNU GPL version 3 (section 13) allows this program to be combined and
+conveyed together with work under the GNU AGPL version 3; each part stays
+under its own license.
+
+
+CREDITS
+=======
+
+The interface theme and the logo style come from AndrOsint, TagFaces and
+MotionCut, by the same author.
+
+The logo and the icon are set in Panchang, a typeface by Indian Type Foundry
+(ITF), which owns its trademarks and copyright
+<https://www.fontshare.com/fonts/panchang>. They contain outlines and
+images only: the font is not distributed with this program.
+
+The object tracker (movespotter/detector.py) is an original implementation
+that follows the two-stage association idea of ByteTrack (Zhang et al.,
+"ByteTrack: Multi-Object Tracking by Associating Every Detection Box",
+ECCV 2022); it contains no code from the ByteTrack project.
+
+
+THIRD-PARTY SOFTWARE
+====================
+
+MoveSpotter uses the Python libraries CustomTkinter (MIT, with its
+dependencies darkdetect, BSD-3-Clause, and packaging, Apache 2.0 or
+BSD-2-Clause), Pillow (MIT-CMU), NumPy (BSD-3-Clause), OpenCV
+(opencv-python-headless, Apache License 2.0; that package ships an FFmpeg
+library, opencv_videoio_ffmpeg*.dll, under the GNU LGPL v2.1, as documented
+in its LICENSE-3RD-PARTY.txt), ONNX Runtime (onnxruntime-directml, MIT,
+which ships Microsoft's DirectML.dll) and mss (MIT). Each of them remains
+under its own license, as does the Python interpreter (PSF License). The
+executable built with PyInstaller contains them. The complete list is in
+THIRD_PARTY_LICENSES.md; the release archive includes their license files in
+the licenses folder.
+
+MoveSpotter does not use and does not contain PyTorch or the Ultralytics
+Python package: detection runs the ONNX models directly with ONNX Runtime.

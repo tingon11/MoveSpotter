@@ -1,0 +1,42 @@
+# ---------------------------------------------------------------- personal data: NEVER in the repository
+# config.json holds local paths and the address and credentials of the camera
+config.json
+*.pem
+*.key
+.env
+.env.*
+
+# ---------------------------------------------------------------- sample video and analysis results
+example/
+matches/
+*_match_*.mp4
+*_match_report.txt
+
+# ---------------------------------------------------------------- models: too large for the repository
+# (about 100 MB each, over the GitHub limit). They ship in the release zip; how to get them and
+# their licence (AGPL-3.0) are in models/NOTICE.md and models/LICENSE, which stay in the repository.
+models/*.onnx
+models/*.pt
+
+# ---------------------------------------------------------------- builds and packages (the zip goes in the release)
+dist/
+build/
+*.spec
+*.zip
+
+# ---------------------------------------------------------------- Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+
+# ---------------------------------------------------------------- IDE, system
+.idea/
+.vscode/
+.claude/
+Thumbs.db
+desktop.ini
+.DS_Store
+*.log

@@ -1,0 +1,14 @@
+# MoveSpotter — dipendenze Python.   pip install -r requirements.txt
+# Niente PyTorch/ultralytics: i modelli sono ONNX e girano con ONNX Runtime.
+customtkinter>=5.2
+pillow>=10.0
+numpy>=1.26
+opencv-python-headless>=4.8        # senza Qt: piu' leggero, l'interfaccia e' Tk
+mss>=9.0                          # analisi del desktop dal vivo
+# GPU di qualsiasi marca (DirectX 12: NVIDIA, AMD, Intel) + CPU nello stesso pacchetto.
+# Non installarlo insieme a "onnxruntime" o "onnxruntime-gpu": sono alternativi.
+onnxruntime-directml>=1.17; sys_platform == "win32"
+onnxruntime>=1.17; sys_platform != "win32"
+
+# Solo per creare l'eseguibile (python scripts\build_exe.py)
+pyinstaller>=6
